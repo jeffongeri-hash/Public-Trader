@@ -42,6 +42,7 @@ Running equity = $1,000.00 + sum of `Day P&L` below.
 | 2026-11-24 | NO BREAKOUT all day (WATCHING bullish 10:00 by $0.01, never confirmed; OR width 1.14% would have failed the filter) | $0.00 | $957.64 |
 | 2026-11-25 | NO BREAKOUT all day (PCE/GDP data day; WATCHING bullish 10:00, never confirmed; OR width 1.19% > 0.30% and VIX 31.3 +18.6% would have failed) | $0.00 | $957.64 |
 | 2026-11-27 | NO TRADE — half-day session (1:00 PM ET close) | $0.00 | $957.64 |
+| 2026-11-30 | NO BREAKOUT all day (WATCHING bearish 10:10 and 10:30, never confirmed; OR width 0.402% would have failed the filter) | $0.00 | $957.64 |
 
 ## Entries
 (newest last)
@@ -478,3 +479,7 @@ OR $769.25-$771.70 (w 0.32%) | Macro NO TRADE: FOMC decision day (Oct 27-28, 2:0
 
 ## 2026-11-27 — NO TRADE  [PAPER]
 OR $720.00-$726.09 (w 0.84%) | Macro NO TRADE: half-day session (day after Thanksgiving; NYSE closes 1:00 PM ET, options 1:15 PM; 43 expected bars confirms it; on the schedule-setup.md half-day list) | VIX 25.41 (-10.2% vs 28.29) pre-open, 27.36 (-3.3%) at 10:00 | Status: NO TRADE — half-day session per config.md § Macro Event Rules. Opening range recorded only; no signal scan, no position. SPY gapped up +1.3% (open $725.86 vs prior close $716.70), set the range high in the first bar and drifted to the low in the 09:55 bar (close $720.09). Prior day $695.45-$718.43 | 63-day high $781.62. Fixed at the 10:00:20 ET check. Session started 08:51 ET (earlier than the 9:55 ET schedule) and waited for the range. Equity unchanged at $957.64.
+
+## 2026-11-30 — NO BREAKOUT all day  [PAPER]
+OR $730.53-$733.47 (w 0.402%, > 0.40% limit) | Macro NORMAL (no 8:30 release on the config.md list, no Fed Chair speech or mega-cap earnings found; calendar search partial) | VIX 23.77 (-0.2% vs 23.81) pre-open, 23.43 (-1.6%) at 10:00, 22.99 (-3.4%) at 11:35 | Status: NO BREAKOUT all day — WATCHING bearish at 10:10 (close $729.96) and 10:30 (close $729.80), each followed by a close back inside the range (10:15 $731.04, 10:35 $731.24); no close above OR high (highest $732.98 at 11:15, high $733.52 intrabar). SPY opened +0.5% (open $731.83 vs prior close $728.32), set the range high in the first bar and the low in the 09:40 bar. Fixed at the 10:00:20 ET check; a later API revision to the 09:50 low ($731.05) did not change the high or low. Confirmed on the single full scan at 11:35:20 ET (the session waited because the OR width filter already ruled out any trade). SPY $731.21 at 11:35, VWAP $731.46 (through the 11:30 bar). Prior day $719.61-$729.15 (half day) | 63-day high $781.62. A signal would have been SKIPPED on OR width 0.402% > 0.40%. Equity unchanged at $957.64.
+**Review note:** the 15th straight session with no trade allowed; a narrow chop day with no confirmed break, and the width filter missed by 0.002 pts (as on 11/11). For the weekly review (Jeff's decision; no parameter changed here).
