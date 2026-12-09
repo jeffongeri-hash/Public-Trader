@@ -49,6 +49,7 @@ Running equity = $1,000.00 + sum of `Day P&L` below.
 | 2026-12-04 | SKIPPED — OR width 0.78% > 0.30% (payrolls data day; PUT signal 10:25; VIX +11.9% also fails) | $0.00 | $957.64 |
 | 2026-12-07 | SKIPPED — OR width 0.49% > 0.40% (PUT signal 11:00) | $0.00 | $957.64 |
 | 2026-12-08 | SKIPPED — OR width 0.52% > 0.40% (PUT signal 10:40) | $0.00 | $957.64 |
+| 2026-12-09 | NO TRADE — FOMC decision day | $0.00 | $957.64 |
 
 ## Entries
 (newest last)
@@ -521,3 +522,6 @@ OR $722.05-$725.82 (w 0.52%, > 0.40% limit) | Macro NORMAL (FOMC Dec 8-9 day 1, 
 **Filters:** FAILED — OR width 0.52% > 0.40%. VWAP would have passed ($720.11 < $723.02), VIX too (about -3% to 0% on the day, under 30), levels too (prior-day low $718.92 is $1.19 below the signal close, just outside the $1.00 limit), and budget too (720P closed the 10:40 bar at $1.82, 719P at $1.45).
 **Hypothetical:** 720P (1 ct @ $1.82, 10:40): the 10:45 high $2.08 stayed under the +15% breakeven trigger ($2.09), then the 10:50 low $1.08 went through the -40% disaster stop ($1.09), so about $1.07 fill, -$75 (-41%). The option then recovered to $2.10 (11:00 high), so the disaster stop cut a trade that later reached about +15%. The 719P did the same: $1.45 → 10:50 low $0.82 through its $0.87 stop (about -$60, -41%) → 11:00 high $1.65. Bar highs/lows are trade prints, not bids, so the stop fill is approximate. Equity unchanged at $957.64.
 **Review note:** the 21st straight session with no trade allowed; another OR-width skip (0.52%). The hypothetical would have been a disaster-stop loss on a whipsaw, so the filter helped today. For the weekly review (Jeff's decision; no parameter changed here).
+
+## 2026-12-09 — NO TRADE  [PAPER]
+OR $721.95-$727.41 (w 0.75%) | Macro NO TRADE: FOMC decision day (Dec 8-9 meeting per config.md § Macro Event Rules, 2:00 PM ET statement; the web search returned only 2025 coverage, so the date comes from the config.md 2026 schedule) | VIX 21.81 (-0.1% vs 21.83) pre-open, 20.79 (-4.8%) at 10:00 | Status: NO TRADE — FOMC decision day. Only the opening range was recorded: no signal scan, no position. SPY opened -0.3% (open $722.22 vs prior close $724.36), set the range low in the first bar and rallied to the high in the 09:55 bar (close $727.02); $726.78 at 10:00:24. Range fixed at the 10:00:20 ET check. Prior day $719.36-$725.82 | 63-day high $781.62. The OR width of 0.75% would also have failed the 0.40% filter. Session started 08:50 ET and waited for the range. Equity unchanged at $957.64.
