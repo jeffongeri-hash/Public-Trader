@@ -50,6 +50,7 @@ Running equity = $1,000.00 + sum of `Day P&L` below.
 | 2026-12-07 | SKIPPED — OR width 0.49% > 0.40% (PUT signal 11:00) | $0.00 | $957.64 |
 | 2026-12-08 | SKIPPED — OR width 0.52% > 0.40% (PUT signal 10:40) | $0.00 | $957.64 |
 | 2026-12-09 | NO TRADE — FOMC decision day | $0.00 | $957.64 |
+| 2026-12-10 | SKIPPED — OR width 1.07% > 0.30% (CPI data day; PUT signal 10:20; budget also fails: 714P $308 > $200) | $0.00 | $957.64 |
 
 ## Entries
 (newest last)
@@ -525,3 +526,9 @@ OR $722.05-$725.82 (w 0.52%, > 0.40% limit) | Macro NORMAL (FOMC Dec 8-9 day 1, 
 
 ## 2026-12-09 — NO TRADE  [PAPER]
 OR $721.95-$727.41 (w 0.75%) | Macro NO TRADE: FOMC decision day (Dec 8-9 meeting per config.md § Macro Event Rules, 2:00 PM ET statement; the web search returned only 2025 coverage, so the date comes from the config.md 2026 schedule) | VIX 21.81 (-0.1% vs 21.83) pre-open, 20.79 (-4.8%) at 10:00 | Status: NO TRADE — FOMC decision day. Only the opening range was recorded: no signal scan, no position. SPY opened -0.3% (open $722.22 vs prior close $724.36), set the range low in the first bar and rallied to the high in the 09:55 bar (close $727.02); $726.78 at 10:00:24. Range fixed at the 10:00:20 ET check. Prior day $719.36-$725.82 | 63-day high $781.62. The OR width of 0.75% would also have failed the 0.40% filter. Session started 08:50 ET and waited for the range. Equity unchanged at $957.64.
+
+## 2026-12-10 — SKIPPED (OR width, data day)  [PAPER]
+OR $717.85-$725.58 (w 1.07%, > 0.30% data-day limit) | Macro DATA DAY (November CPI at 8:30 ET per the BLS schedule, the day after the Dec 8-9 FOMC decision; no Fed Chair speech or mega-cap earnings found; calendar search partial) | VIX 21.99 (+5.9% vs 20.73) pre-open, 20.89 (+0.8%) at 10:00, 23.57 (+13.7%) at 11:35 | Status: SKIPPED — OR width 1.07% > 0.30% (data day). PUT confirmed at the 10:20 bar: 10:15 close $716.13 and 10:20 close $713.97, both below OR low (margins $1.72 and $3.88). No earlier WATCHING bar (10:10 close $717.94 was $0.09 inside), and no close above OR high. SPY gapped down -0.9% (open $717.96 vs prior close $724.75), set the range low in the first bar and the high in the 09:40 bar. Fixed at the 10:00:20 ET check; later API revisions to the 09:45-09:55 bars (volumes, 09:45 low $721.31) did not change the high or low. Found on the single full scan at 11:35:20 ET (the session waited because the OR width filter already ruled out any trade). After the signal SPY kept falling with no close back inside the range: low $711.14 (11:30 bar), $712.12 at 11:35, short of the measured-move target $710.12. Context: prior day $714.55-$727.64 | 63-day high $781.62 | VWAP $720.42 (through the 10:20 bar), $717.30 (through the 11:30 bar).
+**Filters:** FAILED — OR width 1.07% > 0.30% (data day). VWAP would have passed ($713.97 < $720.42) and levels too (prior-day low $714.55 above price, already cleared). VIX at 10:20 was not captured: +0.8% at 10:00 and +13.7% at 11:35, so it may have been past the +10% limit by the signal. Budget would most likely have failed: the in-bound 714P closed the 10:20 bar at $3.08 ($308 > $200).
+**Hypothetical:** none sized, as budget likely fails. The 714P went from $3.08 (10:20 close) to a $4.38 high (11:00 bar) and $3.42 at 11:35, so a PUT would have worked. Equity unchanged at $957.64.
+**Review note:** the 23rd straight session with no trade allowed; another wide-range data-day skip, this time with a clean follow-through breakdown. For the weekly review (Jeff's decision; no parameter changed here).
