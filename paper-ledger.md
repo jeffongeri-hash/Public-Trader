@@ -58,6 +58,7 @@ Running equity = $1,000.00 + sum of `Day P&L` below.
 | 2026-12-17 | SKIPPED — OR width 0.87% > 0.40% (CALL signal 10:05) | $0.00 | $957.64 |
 | 2026-12-18 | SKIPPED — OR width 0.69% > 0.30% (monthly opex data day; CALL signal 10:20) | $0.00 | $957.64 |
 | 2026-12-21 | NO BREAKOUT all day (WATCHING bearish 10:05, never confirmed; OR width 0.58% would have failed the filter) | $0.00 | $957.64 |
+| 2026-12-22 | TRADED — PUT, STRUCTURAL (1 lot) | −$55.02 | $902.62 |
 
 ## Entries
 (newest last)
@@ -575,3 +576,25 @@ OR $714.69-$719.65 (w 0.69%, > 0.30% data-day limit) | Macro DATA DAY: December 
 ## 2026-12-21 — NO BREAKOUT all day  [PAPER]
 OR $729.24-$733.45 (w 0.58%, > 0.40% limit) | Macro NORMAL (only the Chicago Fed National Activity Index at 8:30 ET, not on the config.md list; no Fed speaker found for 10:00-11:30 ET; no mega-cap earnings found; November PCE is Wed 12/23; calendar search partial) | VIX 17.45 (+0.3% vs 17.39) pre-open, 17.73 (+2.0%) at 10:00, 17.64 (+1.4%) at 11:35 | Status: NO BREAKOUT all day — WATCHING bearish at 10:05 (close $728.89, $0.35 below OR low), never confirmed: the 10:10 bar closed back inside at $730.61. No close above OR high (highest close $732.66 at 10:45; the 10:55 bar touched $733.10 intrabar). SPY opened +0.5% (open $731.34 vs prior close $727.39), set the range high in the first bar and the low in the 09:55 bar. Fixed at the 10:00:20 ET check; later API revisions to the 09:45-09:55 volumes/closes did not change the high or low. Confirmed on the single full scan at 11:35:20 ET (the session waited because the OR width filter already ruled out any trade). SPY $730.11 at 11:35 (the forming 11:35 bar was not counted), VWAP $730.94 (through the 11:30 bar). Prior day $714.69-$728.45 | 63-day high $781.62. A signal would have been SKIPPED on OR width 0.58% > 0.40%. Equity unchanged at $957.64.
 **Review note:** the 30th straight session with no trade allowed; a quiet, range-bound session that drifted up toward the OR high and faded back to mid-range. For the weekly review (Jeff's decision; no parameter changed here).
+
+## 2026-12-22 — BEARISH BREAKDOWN  [PAPER]
+
+**Opening range:** $726.56 - $728.96 (width 0.33%)
+**Signal:** 10:00 close $726.28 and 10:05 close $726.00 (both below OR low, margins $0.28 and $0.56); seen at 10:10:20 ET, age 0 bars
+**Context:** prior day $728.35-$733.45 | 63-day high $781.62 | VWAP $727.37 (through the 10:05 bar) | VIX 17.96 (+5.65% vs 17.00) at 10:10, 17.63 (+3.7%) at 10:00 | Macro NORMAL: consumer confidence at 10:00 ET is not on the config.md list; November PCE and Q3 GDP are Wed 12/23; no Fed Chair appearance or mega-cap earnings found (calendar search partial). Gap down -0.35% (open $728.90 vs prior close $731.48)
+**Filters:** all passed — OR width 0.33% <= 0.40%; SPY 726.14 < VWAP 727.37; VIX 17.96 (<30, +5.65% < 10%; the +5% rule applies to CALLs only); prior-day low 728.35 already cleared
+
+**Entry:**
+- Underlying: SPY (fits $200 budget; SPX was not priced, since SPY is used whenever it fits)
+- Projected target: $724.16 via measured move (OR height 2.40 below 726.56); IV method (~$717.6) was farther away
+- Strike: $726 put 0DTE (SPY261222P00726000), Δ-0.48 — natural pick inside the bound [724.16, 726.14]; the 725P (Δ-0.38, ask $1.04) was under the 0.40 minimum
+- Contracts: 1 (floor($200 / ($1.43 x 100)))
+- Fill [PAPER]: $1.43 x 1 = $143.00 at 10:10:28 ET (ask; ~8 s after the signal was seen)
+
+**Lot A (1 ct, TP +25% = $1.79):** STRUCTURAL @ $0.88 10:15:21 (bid $0.89 minus $0.01) — −$55.00 gross (−38.5%) | peak polled bid while held $1.33 (−7%), low $0.89 (−38%)
+
+**Day:** held 10:10-10:15 (5 min) | P&L −$55.02 (gross −$55.00, fees $0.01 x 2), −38.5% of cost
+**Stop history:** disaster $0.86 never touched at a poll (lowest bid $0.89, at the exit); breakeven trigger $1.65 never reached.
+**Execution deviations:** none (no orders placed; PAPER). Polls ran every ~28 s, except a 38 s gap before the 10:15:21 exit check. A later API revision put the 09:55 low at $726.55; the range stays fixed at $726.56 and no decision changes.
+
+**Post-trade analysis:** The entry was timely (age 0, 8 s after seen), but the breakdown had no follow-through: the best polled bid was already below entry. SPY went from $726.14 to $726.91 at the 10:10 bar close (back inside the range by $0.35) and $727.23 at the exit check. The structural stop fired only $0.03 above the disaster stop level, so it saved almost nothing here. First trade since 2026-11-03.
