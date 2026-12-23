@@ -59,6 +59,7 @@ Running equity = $1,000.00 + sum of `Day P&L` below.
 | 2026-12-18 | SKIPPED — OR width 0.69% > 0.30% (monthly opex data day; CALL signal 10:20) | $0.00 | $957.64 |
 | 2026-12-21 | NO BREAKOUT all day (WATCHING bearish 10:05, never confirmed; OR width 0.58% would have failed the filter) | $0.00 | $957.64 |
 | 2026-12-22 | TRADED — PUT, STRUCTURAL (1 lot) | −$55.02 | $902.62 |
+| 2026-12-23 | NO BREAKOUT all day (PCE/GDP data day; no close beyond either boundary 10:00-11:30; OR width 0.63% > 0.30% would have failed the filter) | $0.00 | $902.62 |
 
 ## Entries
 (newest last)
@@ -599,3 +600,6 @@ OR $729.24-$733.45 (w 0.58%, > 0.40% limit) | Macro NORMAL (only the Chicago Fed
 
 **Post-trade analysis:** The entry was timely (age 0, 8 s after seen), but the breakdown had no follow-through: the best polled bid was already below entry. SPY went from $726.14 to $726.91 at the 10:10 bar close (back inside the range by $0.35) and $727.23 at the exit check. The structural stop fired only $0.03 above the disaster stop level, so it saved almost nothing here. First trade since 2026-11-03.
 **After the exit (checked 11:20 ET):** the 726P never recovered to entry or came near the $1.79 TP. It fell to $0.56 in the 10:15 bar and $0.45 by 10:30, and was back to $0.91 at 11:20 with SPY at $726.30, just below the OR low again. SPY's high after the exit was $728.79 (10:25 bar), inside the range. The structural exit did not cut a winner through 11:20; without it the disaster stop would have filled within minutes at about $0.84, so it saved about $4.
+
+## 2026-12-23 — NO BREAKOUT all day  [PAPER]
+OR $726.94-$731.57 (w 0.63%, > 0.30% data-day limit) | Macro DATA DAY: November PCE 8:30 AM ET (also Q3 GDP final and durable goods; no Fed Chair appearance or mega-cap earnings found, calendar search partial) | VIX 17.26 (-0.5% vs 17.35) pre-open, 16.60 (-4.3%) at 10:00, 16.37 (-5.6%) at 11:35 | Status: NO BREAKOUT all day — no WATCHING bar: every close from 10:00 to 11:30 stayed inside the range ($728.54-$730.62). The closest approach was the 10:00 bar's $731.55 high, $0.02 under OR high. SPY opened flat ($728.51 vs prior close $728.70), set the range low in the first bar and the high in the 09:40 bar. Fixed at the 10:00:20 ET check; later API revisions to the 09:45-09:55 bars did not change the high or low. Confirmed on the single full scan at 11:35:20 ET (the session waited because the OR width filter already ruled out any trade). SPY $729.75 at 11:35 (the forming 11:35 bar was not counted), VWAP $729.60 (through the 11:30 bar). Prior day $724.55-$729.06 | 63-day high $781.62. A signal would have been SKIPPED on OR width 0.63% > 0.30%. Equity unchanged at $902.62.
