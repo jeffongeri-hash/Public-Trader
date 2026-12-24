@@ -60,6 +60,7 @@ Running equity = $1,000.00 + sum of `Day P&L` below.
 | 2026-12-21 | NO BREAKOUT all day (WATCHING bearish 10:05, never confirmed; OR width 0.58% would have failed the filter) | $0.00 | $957.64 |
 | 2026-12-22 | TRADED — PUT, STRUCTURAL (1 lot) | −$55.02 | $902.62 |
 | 2026-12-23 | NO BREAKOUT all day (PCE/GDP data day; no close beyond either boundary 10:00-11:30; OR width 0.63% > 0.30% would have failed the filter) | $0.00 | $902.62 |
+| 2026-12-24 | NO TRADE — half-day session (1:00 PM ET close) | $0.00 | $902.62 |
 
 ## Entries
 (newest last)
@@ -603,3 +604,6 @@ OR $729.24-$733.45 (w 0.58%, > 0.40% limit) | Macro NORMAL (only the Chicago Fed
 
 ## 2026-12-23 — NO BREAKOUT all day  [PAPER]
 OR $726.94-$731.57 (w 0.63%, > 0.30% data-day limit) | Macro DATA DAY: November PCE 8:30 AM ET (also Q3 GDP final and durable goods; no Fed Chair appearance or mega-cap earnings found, calendar search partial) | VIX 17.26 (-0.5% vs 17.35) pre-open, 16.60 (-4.3%) at 10:00, 16.37 (-5.6%) at 11:35 | Status: NO BREAKOUT all day — no WATCHING bar: every close from 10:00 to 11:30 stayed inside the range ($728.54-$730.62). The closest approach was the 10:00 bar's $731.55 high, $0.02 under OR high. SPY opened flat ($728.51 vs prior close $728.70), set the range low in the first bar and the high in the 09:40 bar. Fixed at the 10:00:20 ET check; later API revisions to the 09:45-09:55 bars did not change the high or low. Confirmed on the single full scan at 11:35:20 ET (the session waited because the OR width filter already ruled out any trade). SPY $729.75 at 11:35 (the forming 11:35 bar was not counted), VWAP $729.60 (through the 11:30 bar). Prior day $724.55-$729.06 | 63-day high $781.62. A signal would have been SKIPPED on OR width 0.63% > 0.30%. Equity unchanged at $902.62.
+
+## 2026-12-24 — NO TRADE  [PAPER]
+OR $736.27-$739.06 (w 0.38%) | Macro NO TRADE: half-day session (Christmas Eve; NYSE closes 1:00 PM ET, options 1:15 PM, per the NYSE calendar; 43 expected bars confirms it; on the schedule-setup.md half-day list) | VIX 15.43 (-1.6% vs 15.68) pre-open, 15.27 (-2.6%) at 10:00 | Status: NO TRADE — half-day session per config.md § Macro Event Rules. Opening range recorded only; no signal scan, no position. SPY opened +0.3% (open $736.62 vs prior close $734.44), set the range low in the first bar and the high in the 09:40 bar; $738.77 at 10:00:22, VWAP $737.88 (through the 09:55 bar). Fixed at the 10:00:20 ET check. Prior day $726.94-$734.82 | 63-day high $781.62. Session started 08:50 ET and waited for the range. Equity unchanged at $902.62. Next session: Mon 12/28 (12/25 is a market holiday).
