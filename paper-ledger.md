@@ -62,6 +62,7 @@ Running equity = $1,000.00 + sum of `Day P&L` below.
 | 2026-12-23 | NO BREAKOUT all day (PCE/GDP data day; no close beyond either boundary 10:00-11:30; OR width 0.63% > 0.30% would have failed the filter) | $0.00 | $902.62 |
 | 2026-12-24 | NO TRADE — half-day session (1:00 PM ET close) | $0.00 | $902.62 |
 | 2026-12-28 | NO BREAKOUT all day (WATCHING bullish 10:10, never confirmed: 10:15 closed $0.01 back inside; OR width 0.35% passed, but VIX +8.5% would have blocked a CALL) | $0.00 | $902.62 |
+| 2026-12-29 | TRADED — PUT, TP both lots | +$58.96 | $961.58 |
 
 ## Entries
 (newest last)
@@ -612,3 +613,26 @@ OR $736.27-$739.06 (w 0.38%) | Macro NO TRADE: half-day session (Christmas Eve; 
 ## 2026-12-28 — NO BREAKOUT all day  [PAPER]
 OR $734.78-$737.34 (w 0.35%, within the 0.40% limit) | Macro NORMAL (goods trade balance 8:30 ET and Dallas Fed manufacturing 10:30 ET are not on the config.md list; no Fed speaker or mega-cap earnings found; FOMC minutes Wed 12/30; calendar search partial) | VIX 17.04 (+14.9% vs 14.82) pre-open, 16.62 (+12.2%) at 10:00, 16.08 (+8.5%) at 10:20, 16.16 (+9.0%) at 11:30 | Status: NO BREAKOUT all day — WATCHING bullish at 10:10 (close $737.53, $0.19 above OR high), never confirmed: the 10:15 bar closed back inside at $737.33, $0.01 under OR high (later revised by the API to $737.31, still inside). The 10:25 bar also closed just inside ($737.32 when first seen, revised to $737.30). No close below OR low (lowest close $735.75 at 11:05). SPY opened -0.5% (open $736.55 vs prior close $740.23), set the range high in the first bar and the low in the 09:40 bar (matched at 09:45). Every bar from 10:05 to 11:25 was checked about 20 s after its close; the outcome was final once the 11:20 bar closed inside (no pair could confirm by 11:30), and the session ended at 11:30 ET, so the 11:30 bar was not evaluated. SPY $736.25 at 11:30, VWAP $736.27 (through the 11:25 bar). Prior day $736.27-$740.47 | 63-day high $781.62. Equity unchanged at $902.62.
 **Review note:** a near-miss: $0.02 higher on the 10:15 close would have confirmed a CALL. It would still have been SKIPPED on VIX (+8.5% at 10:20, over the +5% CALL limit), so the $0.01 did not decide the day. The 738C was $0.68/$0.69 (delta 0.39) at 10:20 with SPY $737.26; SPY then faded to $735.58 by 11:05. For the weekly review (Jeff's decision; no parameter changed here).
+
+## 2026-12-29 — BEARISH BREAKDOWN  [PAPER]
+
+**Opening range:** $737.50 - $738.67 (width 0.16%)
+**Signal:** 10:10 close $736.94 and 10:15 close $737.07 (both below OR low, margins $0.56 and $0.43); seen at 10:20:18 ET, age 0 bars. WATCHING bearish at 10:10 (1 of 2) before confirming; the 10:00 and 10:05 bars closed inside the range
+**Context:** prior day $734.78-$739.12 | 63-day high $781.62 | VWAP $738.03 (through the 10:15 bar) | VIX 15.64 (+1.4% vs 15.43) at 10:20, 15.55 (+0.8%) at 10:00 | Macro NORMAL: house price indexes and Dallas Fed services are not on the config.md list; FOMC minutes are Wed 12/30; no Fed speaker or mega-cap earnings found (calendar search partial)
+**Filters:** all passed — OR width 0.16% <= 0.40%; SPY 737.25 < VWAP 738.03; VIX 15.64 (<30, +1.4% < 10%); prior-day low 734.78 is $2.47 below price (more than $1.00)
+
+**Entry:**
+- Underlying: SPY (fits $200 budget; SPX was not priced, since SPY is used whenever it fits)
+- Projected target: $736.33 via measured move (OR height 1.17 below 737.50); IV method (~$732.3) was farther away
+- Strike: $737 put 0DTE (SPY261229P00737000), Δ-0.45 — the only strike inside the bound [736.33, 737.25]
+- Contracts: 2 (floor($200 / ($0.74 x 100)))
+- Fill [PAPER]: $0.74 x 2 = $148.00 at 10:20:18 ET (ask in the same quote snapshot that passed the filters; ~18 s after the signal bar closed)
+
+**Lot A (1 ct, TP +25% = $0.925):** TP @ $1.02 10:22:16 — +$28.00 gross (+37.8%) | peak polled bid while held $1.02 (+37.8%)
+**Lot B (1 ct, TP +40% = $1.036):** TP @ $1.05 10:22:47 — +$31.00 gross (+41.9%) | peak polled bid while held $1.05 (+41.9%)
+
+**Day:** held 10:20-10:22 (2.5 min) | P&L +$58.96 (gross +$59.00, fees $0.01 x 4), +39.8% of cost
+**Stop history:** disaster $0.44 -> breakeven $0.76 on both lots at 10:21:16 (bid 0.86). Never touched at a poll.
+**Execution deviations:** none (no orders placed; PAPER). Fill caveat: the option moved fast at entry. The next quote, 10 s later (10:20:28), was already $0.82/$0.83, so a real $0.74 limit might not have filled. At $0.83, Lot A's target would be $1.04 (met at 10:22:47, bid $1.05) and Lot B's $1.16 (not reached by 10:22:47), so the same trade would have made less or stayed open longer.
+
+**Post-trade analysis:** The entry was on time (age 0) and the breakdown followed through at once: SPY went from $737.25 to $736.67 in about 2.5 minutes, short of the $736.33 target when Lot B closed. Lot A filled above its +25% level because the bid jumped from $0.86 to $1.02 between two polls; a resting limit at the target would have made less. First winning trade since 2026-11-02.
