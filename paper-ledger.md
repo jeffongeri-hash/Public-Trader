@@ -63,6 +63,7 @@ Running equity = $1,000.00 + sum of `Day P&L` below.
 | 2026-12-24 | NO TRADE — half-day session (1:00 PM ET close) | $0.00 | $902.62 |
 | 2026-12-28 | NO BREAKOUT all day (WATCHING bullish 10:10, never confirmed: 10:15 closed $0.01 back inside; OR width 0.35% passed, but VIX +8.5% would have blocked a CALL) | $0.00 | $902.62 |
 | 2026-12-29 | TRADED — PUT, TP both lots | +$58.96 | $961.58 |
+| 2026-12-30 | TRADED — PUT, TP (1 lot) | +$64.98 | $1,026.56 |
 
 ## Entries
 (newest last)
@@ -638,3 +639,26 @@ OR $734.78-$737.34 (w 0.35%, within the 0.40% limit) | Macro NORMAL (goods trade
 **Post-trade analysis:** The entry was on time (age 0) and the breakdown followed through at once: SPY went from $737.25 to $736.67 in about 2.5 minutes, short of the $736.33 target when Lot B closed. Lot A filled above its +25% level because the bid jumped from $0.86 to $1.02 between two polls; a resting limit at the target would have made less. First winning trade since 2026-11-02.
 **After the exit (checked 11:20 ET):** taking profit helped. The 737P topped at $1.09 in the 10:20 bar, then fell to $0.57 (10:25 bar) and $0.54 (10:35 bar), so a runner would have been taken out at the $0.76 breakeven stop. It only recovered later: $1.13 at the 10:50 close, high $1.22 in the 11:05 bar, about $1.04 at 11:20 (only $0.17 above Lot B's exit at best). SPY reached the $736.33 target in the 10:55 bar (low $736.25) and no 5-min bar closed back inside the range (highest close $737.43 at 10:35).
 **Fill sensitivity:** entering at the 10:20:28 ask of $0.83 instead, Lot A would have hit its $1.04 target at 10:22:47 (about +$22) and Lot B would have been stopped near breakeven, so about +$22 for the day instead of +$59. Option bar highs/lows are trade prints, not bids, so this is approximate. The recorded P&L is unchanged.
+
+## 2026-12-30 — BEARISH BREAKDOWN  [PAPER]
+
+**Opening range:** $735.76 - $736.98 (width 0.17%)
+**Signal:** 10:25 close $735.25 and 10:30 close $734.44 (both below OR low, margins $0.51 and $1.32); seen at 10:35:21 ET, age 0 bars. WATCHING bearish at 10:25 (1 of 2) before confirming; the 10:00-10:20 bars did not close beyond either boundary (the 10:00 bar closed at $735.76, exactly on OR low)
+**Context:** prior day $734.55-$738.67 | 63-day high $781.62 | VWAP $736.13 (through the 10:30 bar) | VIX 15.89 (+2.2% vs 15.55) at 10:35, 15.47 (-0.5%) at 10:00 | Macro NORMAL: FOMC minutes at 2:00 PM ET are not on the config.md list; jobless claims are Thu 12/31; no Fed Chair appearance found; no mega-cap earnings search was run (calendar search partial)
+**Filters:** all passed — OR width 0.17% <= 0.40%; SPY 734.21 < VWAP 736.13; VIX 15.89 (<30, +2.2% < 10%); prior-day low 734.55 already cleared (SPY was $0.34 below it; between $734.55 and $735.55 the levels filter would have skipped the trade)
+
+**Entry:**
+- Underlying: SPY (fits $200 budget; SPX was not priced, since SPY is used whenever it fits)
+- Projected target: $734.54 via measured move (OR height 1.22 below 735.76) — FLAG: SPY ($734.21) was already $0.33 past it when the signal was seen. IV method (~$728.1) was farther away
+- Strike: $735 put 0DTE (SPY261230P00735000), Δ-0.62 — FLAG: judgment call. No strike lies in the bound [734.21, 734.54] and the rules do not cover a target that is already passed. Took the near-side strike, as on 2026-10-21, since the 734P (Δ-0.47, ask $1.05) lay past the target
+- Contracts: 1 (floor($200 / ($1.57 x 100)))
+- Fill [PAPER]: $1.57 x 1 = $157.00 at 10:35:39 ET (ask; 18 s after the signal was seen). SPY $734.075, inside the $733.71 chase limit
+
+**Lot A (1 ct, TP +25% = $1.9625):** TP @ $2.22 10:36:55 — +$65.00 gross (+41.4%) | peak polled bid while held $2.22 (+41.4%)
+
+**Day:** held 10:35-10:36 (76 s) | P&L +$64.98 (gross +$65.00, fees $0.01 x 2), +41.4% of cost
+**Stop history:** disaster $0.94 -> breakeven $1.59 at 10:36:29 (bid $1.91). Never touched at a poll.
+**Execution deviations:** none (no orders placed; PAPER). Fill caveats: (1) the 735P ask was $1.47 in the 10:35:21 snapshot that passed the filters; the $1.57 ask at 10:35:39 was used because the strike was only decided then. (2) The bid went from $1.91 to $2.22 between two polls 26 s apart, so $0.25 of the exit comes from poll timing: a resting limit at the target would have filled at about $1.97 (about +$40).
+
+**Post-trade analysis:** The entry was on time (age 0) and the breakdown kept going: SPY fell from $734.075 to $733.32 in 76 s. The 734P would also have won (ask $1.05 at entry, bid $1.62 at 10:36:55), so the strike call did not decide the outcome. Price after the exit was not reviewed.
+**Review note:** the rules need a line for a measured-move target that is already passed when the signal confirms (skip, use the IV target, or take the near-side strike). Jeff's decision; no parameter changed here.
